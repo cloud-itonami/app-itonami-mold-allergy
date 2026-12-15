@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-mold-allergy-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiMoldAllergy",
+  "ontologySha256": "912802878789624b11422d094f022148cefec8183a8c2117e340e79a09af9d92",
+  "ontologyMetadataSha256": "b0de17858dd2e256d04251f3314f55d39eb5b9bf75b9daadeeef5b1f8c3584d2",
+  "sdkTreeSha256": "e89173e38793a157ab02e441142e33b84e3fa68cd4a5b3e41942a1869346e176",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "428d907f9599b35108c3a0dc3145efcf9cce5de267465f3be8e11670889a5019"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "4a1eaf97308806cffdefaeb7659d1314972aac3cffa55f2973987e2f037cdd06"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6cfe6389303ebff29c2e3955de92f0598404dc31d466bef8ac2dfe575c28810b"
+    },
+    {
+      "path": "sdk/ontology/actions/createResearchProtocol.ts",
+      "sha256": "ae65e76e6c550c81861dd92ab504ce4b6f9d73a2a6cc9548c62c16a2f32e4c19"
+    },
+    {
+      "path": "sdk/ontology/actions/designSlitFormulation.ts",
+      "sha256": "0613fa2aece48fae1825514f6d7f7767c1d0eeb28a3ceed31e6520ad9d966258"
+    },
+    {
+      "path": "sdk/ontology/actions/flagFormulationDeviation.ts",
+      "sha256": "ebce50d7be5be7c3d47482ac411d49bdefc47e261b5392329a7193a75a6c8cab"
+    },
+    {
+      "path": "sdk/ontology/actions/loadDefaultAllergens.ts",
+      "sha256": "19929fa682dd1e8f47f71fe5b512e22118ba7e57ba9809edca86060ab4cf64fc"
+    },
+    {
+      "path": "sdk/ontology/actions/recordSafetyObservation.ts",
+      "sha256": "685ba6bcf363ae52cd9b68bf22dfa49575ee3d9481a5511771eca7496669430f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerAllergen.ts",
+      "sha256": "cbd22df51fdc3297f30c0981cd3cf7a7549fd725ce4cab33972c76880b4359ea"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "badf9e2a507b049ead72e21f795638bbcb3a21f039adb39ee2a9c727c165f51b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "70c8c10254bdb9dc7fad5be08c1579eb2e7b4d2a11c0e95f82d26a0d9ba492ff"
+    },
+    {
+      "path": "sdk/ontology/objects/AllergenCatalog.ts",
+      "sha256": "29a845087b7b5285748ebf60ec3bd7afc94e38285df5a05b66a33496c7858a49"
+    },
+    {
+      "path": "sdk/ontology/objects/FungalAllergen.ts",
+      "sha256": "31d20f20e709019838ceb25365e62c3274c7991950322aac8e823a7966558aea"
+    },
+    {
+      "path": "sdk/ontology/objects/ResearchProtocol.ts",
+      "sha256": "f16b359dfabdacdaccb2ac46b30175d6bda04380f5c937b583bc3da6c5011f95"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyObservation.ts",
+      "sha256": "a5dac16d3c7b65100fc17de77629e4b7a144af76f64d365eb38ab255a89b84ca"
+    },
+    {
+      "path": "sdk/ontology/objects/SlitFormulation.ts",
+      "sha256": "f00480a3a99f92aefc21cecd78ac087dc9ed07325f4b2749b1010ca671940eec"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

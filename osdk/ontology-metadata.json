@@ -2,7 +2,7 @@
   "actionTypes": {
     "create-research-protocol": {
       "apiName": "create-research-protocol",
-      "description": "Define a new research protocol with safety targets and methodology constraints.",
+      "description": "Establish a new research protocol with defined build-up and maintenance constraints for formulation governance.",
       "displayName": "Create Research Protocol",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "approvedDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ApprovedDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -100,12 +118,12 @@
             }
           }
         },
-        "isResearchOnly": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsResearchOnly",
+          "displayName": "IsActive",
           "required": false,
           "typeClasses": []
         },
@@ -115,7 +133,7 @@
           },
           "description": "",
           "displayName": "MaxBuildUpWeeks",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "maxMaintenanceYears": {
@@ -124,6 +142,15 @@
           },
           "description": "",
           "displayName": "MaxMaintenanceYears",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -136,13 +163,22 @@
           "required": true,
           "typeClasses": []
         },
-        "safetyTargetGrade": {
+        "protocolVersion": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SafetyTargetGrade",
+          "displayName": "ProtocolVersion",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +205,7 @@
     },
     "design-slit-formulation": {
       "apiName": "design-slit-formulation",
-      "description": "Create a new SLIT tablet formulation design using registered allergens, with build-up (1–16 weeks) and maintenance (1–5 years) parameters.",
+      "description": "Create a new sublingual immunotherapy formulation using registered allergens with build-up and maintenance parameters.",
       "displayName": "Design SLIT Formulation",
       "operations": [
         {
@@ -187,6 +223,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -194,6 +239,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "designDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DesignDate",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -241,6 +295,15 @@
             }
           }
         },
+        "formulationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FormulationCode",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -276,12 +339,12 @@
             }
           }
         },
-        "isFlagged": {
+        "isDeviationFlagged": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsFlagged",
+          "displayName": "IsDeviationFlagged",
           "required": false,
           "typeClasses": []
         },
@@ -294,22 +357,31 @@
           "required": true,
           "typeClasses": []
         },
-        "targetGrade": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "TargetGrade",
-          "required": false,
-          "typeClasses": []
-        },
-        "title": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Title",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetDoseMg": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TargetDoseMg",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +408,7 @@
     },
     "flag-formulation-deviation": {
       "apiName": "flag-formulation-deviation",
-      "description": "Mark a formulation design as deviating from safety targets (grade 1–2 local reaction limit).",
+      "description": "Mark a formulation as deviated when observations exceed grade 1-2 local reaction thresholds or trigger systemic responses.",
       "displayName": "Flag Formulation Deviation",
       "operations": [
         {
@@ -354,6 +426,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -361,6 +442,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "designDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DesignDate",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -408,6 +498,15 @@
             }
           }
         },
+        "formulationCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FormulationCode",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -443,12 +542,12 @@
             }
           }
         },
-        "isFlagged": {
+        "isDeviationFlagged": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsFlagged",
+          "displayName": "IsDeviationFlagged",
           "required": false,
           "typeClasses": []
         },
@@ -461,22 +560,31 @@
           "required": true,
           "typeClasses": []
         },
-        "targetGrade": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "TargetGrade",
-          "required": false,
-          "typeClasses": []
-        },
-        "title": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Title",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetDoseMg": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TargetDoseMg",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -503,7 +611,7 @@
     },
     "load-default-allergens": {
       "apiName": "load-default-allergens",
-      "description": "Load the default set of 6 genera / 13 molecular allergens into the catalog.",
+      "description": "Bulk-load the standard set of 6 genera and 13 molecular allergen components into the catalog.",
       "displayName": "Load Default Allergens",
       "operations": [
         {
@@ -512,22 +620,22 @@
         }
       ],
       "parameters": {
-        "allergenFamily": {
+        "allergenicityScore": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "AllergenFamily",
+          "displayName": "AllergenicityScore",
           "required": false,
           "typeClasses": []
         },
-        "commonName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CommonName",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -537,6 +645,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "crossReactivityGroup": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrossReactivityGroup",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -584,12 +701,12 @@
             }
           }
         },
-        "genus": {
+        "genusName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Genus",
+          "displayName": "GenusName",
           "required": true,
           "typeClasses": []
         },
@@ -628,30 +745,48 @@
             }
           }
         },
-        "isMolecular": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsMolecular",
-          "required": false,
-          "typeClasses": []
-        },
-        "molecularWeightDa": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "MolecularWeightDa",
-          "required": false,
-          "typeClasses": []
-        },
-        "scientificName": {
+        "molecularComponent": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ScientificName",
+          "displayName": "MolecularComponent",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "speciesName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SpeciesName",
           "required": true,
           "typeClasses": []
         },
@@ -679,7 +814,7 @@
     },
     "record-safety-observation": {
       "apiName": "record-safety-observation",
-      "description": "Record a safety observation with WAO grade (0–5). Flags the associated formulation if grade ≥3 or systemic reaction occurs.",
+      "description": "Log a safety observation with WAO grade and systemic/local classification during SLIT administration.",
       "displayName": "Record Safety Observation",
       "operations": [
         {
@@ -688,6 +823,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -786,21 +930,21 @@
           "required": true,
           "typeClasses": []
         },
-        "notes": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Notes",
-          "required": false,
-          "typeClasses": []
-        },
-        "observedAt": {
+        "observationDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ObservedAt",
+          "displayName": "ObservationDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -810,7 +954,25 @@
           },
           "description": "",
           "displayName": "ReactionDescription",
-          "required": true,
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "severityScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "SeverityScore",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -846,7 +1008,7 @@
     },
     "register-allergen": {
       "apiName": "register-allergen",
-      "description": "Register a new fungal allergen (species or molecular component) into the catalog.",
+      "description": "Register a new fungal allergen with genus, species, and molecular component details into the catalog.",
       "displayName": "Register Allergen",
       "operations": [
         {
@@ -855,22 +1017,22 @@
         }
       ],
       "parameters": {
-        "allergenFamily": {
+        "allergenicityScore": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "AllergenFamily",
+          "displayName": "AllergenicityScore",
           "required": false,
           "typeClasses": []
         },
-        "commonName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CommonName",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -880,6 +1042,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "crossReactivityGroup": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CrossReactivityGroup",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -927,12 +1098,12 @@
             }
           }
         },
-        "genus": {
+        "genusName": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Genus",
+          "displayName": "GenusName",
           "required": true,
           "typeClasses": []
         },
@@ -971,30 +1142,48 @@
             }
           }
         },
-        "isMolecular": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsMolecular",
-          "required": false,
-          "typeClasses": []
-        },
-        "molecularWeightDa": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "MolecularWeightDa",
-          "required": false,
-          "typeClasses": []
-        },
-        "scientificName": {
+        "molecularComponent": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ScientificName",
+          "displayName": "MolecularComponent",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registrationDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "speciesName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SpeciesName",
           "required": true,
           "typeClasses": []
         },
@@ -1023,117 +1212,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-mold-allergy under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AllergenCatalog": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1142,19 +1323,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "catalog",
+          "apiName": "catalogEntries",
           "cardinality": "MANY",
-          "displayName": "catalog",
+          "displayName": "catalogEntries",
           "linkTypeRid": "ri.AllergenCatalog.catalog-contains-allergen.FungalAllergen",
           "objectTypeApiName": "FungalAllergen",
           "status": "ACTIVE"
         },
         {
-          "apiName": "catalogViaCatalogInformsProtocol",
-          "cardinality": "MANY",
-          "displayName": "catalogViaCatalogInformsProtocol",
-          "linkTypeRid": "ri.AllergenCatalog.catalog-informs-protocol.ResearchProtocol",
-          "objectTypeApiName": "ResearchProtocol",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.mold-allergy-research-to-repository-anchor.AllergenCatalog",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.mold-allergy-research-to-canonical-parent.AllergenCatalog",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1162,7 +1353,7 @@
         "aliases": [],
         "apiName": "AllergenCatalog",
         "datasources": [],
-        "description": "A curated catalog grouping multiple fungal allergens for a specific research project or region.",
+        "description": "Master registry of fungal allergen genera and molecular components used in mold allergy research.",
         "displayName": "Allergen Catalog",
         "icon": {
           "color": "#2D72D2",
@@ -1172,12 +1363,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "catalogName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CatalogName",
-            "rid": "ri.AllergenCatalog.catalogName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AllergenCatalog.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "catalogVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CatalogVersion",
+            "rid": "ri.AllergenCatalog.catalogVersion",
             "status": {
               "type": "active"
             },
@@ -1244,48 +1447,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDefault": {
+          "isLocked": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsDefault",
-            "rid": "ri.AllergenCatalog.isDefault",
+            "displayName": "IsLocked",
+            "rid": "ri.AllergenCatalog.isLocked",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "moleculeCount": {
+          "lastUpdated": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "MoleculeCount",
-            "rid": "ri.AllergenCatalog.moleculeCount",
+            "displayName": "LastUpdated",
+            "rid": "ri.AllergenCatalog.lastUpdated",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "region": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Region",
-            "rid": "ri.AllergenCatalog.region",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AllergenCatalog.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "speciesCount": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AllergenCatalog.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalGenera": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "SpeciesCount",
-            "rid": "ri.AllergenCatalog.speciesCount",
+            "displayName": "TotalGenera",
+            "rid": "ri.AllergenCatalog.totalGenera",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalMolecules": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalMolecules",
+            "rid": "ri.AllergenCatalog.totalMolecules",
             "status": {
               "type": "active"
             },
@@ -1326,7 +1553,7 @@
     "FungalAllergen": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1335,21 +1562,30 @@
       },
       "linkTypes": [
         {
-          "apiName": "allergens",
+          "apiName": "parentCatalog",
           "cardinality": "ONE",
-          "displayName": "allergens",
+          "displayName": "parentCatalog",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.AllergenCatalog.catalog-contains-allergen.FungalAllergen",
           "objectTypeApiName": "AllergenCatalog",
           "status": "ACTIVE"
         },
         {
-          "apiName": "allergensRef2",
+          "apiName": "sourceAllergen",
           "cardinality": "ONE",
-          "displayName": "allergensRef2",
+          "displayName": "sourceAllergen",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.SlitFormulation.formulation-uses-allergen.FungalAllergen",
           "objectTypeApiName": "SlitFormulation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "coveredAllergen",
+          "cardinality": "ONE",
+          "displayName": "coveredAllergen",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ResearchProtocol.protocol-covers-allergen.FungalAllergen",
+          "objectTypeApiName": "ResearchProtocol",
           "status": "ACTIVE"
         }
       ],
@@ -1357,7 +1593,7 @@
         "aliases": [],
         "apiName": "FungalAllergen",
         "datasources": [],
-        "description": "A catalogued fungal allergen species or molecular component used in mold-allergy research.",
+        "description": "Individual fungal allergen record with genus, species, and molecular component details.",
         "displayName": "Fungal Allergen",
         "icon": {
           "color": "#2D72D2",
@@ -1367,24 +1603,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "allergenFamily": {
+          "allergenicityScore": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "AllergenFamily",
-            "rid": "ri.FungalAllergen.allergenFamily",
+            "displayName": "AllergenicityScore",
+            "rid": "ri.FungalAllergen.allergenicityScore",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "commonName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CommonName",
-            "rid": "ri.FungalAllergen.commonName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FungalAllergen.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1397,6 +1633,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.FungalAllergen.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "crossReactivityGroup": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CrossReactivityGroup",
+            "rid": "ri.FungalAllergen.crossReactivityGroup",
             "status": {
               "type": "active"
             },
@@ -1439,12 +1687,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "genus": {
+          "genusName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Genus",
-            "rid": "ri.FungalAllergen.genus",
+            "displayName": "GenusName",
+            "rid": "ri.FungalAllergen.genusName",
             "status": {
               "type": "active"
             },
@@ -1463,36 +1711,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isMolecular": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsMolecular",
-            "rid": "ri.FungalAllergen.isMolecular",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "molecularWeightDa": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "MolecularWeightDa",
-            "rid": "ri.FungalAllergen.molecularWeightDa",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "scientificName": {
+          "molecularComponent": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScientificName",
-            "rid": "ri.FungalAllergen.scientificName",
+            "displayName": "MolecularComponent",
+            "rid": "ri.FungalAllergen.molecularComponent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FungalAllergen.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationDate",
+            "rid": "ri.FungalAllergen.registrationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FungalAllergen.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "speciesName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SpeciesName",
+            "rid": "ri.FungalAllergen.speciesName",
             "status": {
               "type": "active"
             },
@@ -1533,7 +1805,7 @@
     "ResearchProtocol": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1542,20 +1814,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "protocol",
+          "apiName": "protocolRecords",
           "cardinality": "MANY",
-          "displayName": "protocol",
+          "displayName": "protocolRecords",
           "linkTypeRid": "ri.ResearchProtocol.protocol-governs-formulation.SlitFormulation",
           "objectTypeApiName": "SlitFormulation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "protocols",
-          "cardinality": "ONE",
-          "displayName": "protocols",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AllergenCatalog.catalog-informs-protocol.ResearchProtocol",
-          "objectTypeApiName": "AllergenCatalog",
+          "apiName": "protocolRecordsViaProtocolCoversAllergen",
+          "cardinality": "MANY",
+          "displayName": "protocolRecordsViaProtocolCoversAllergen",
+          "linkTypeRid": "ri.ResearchProtocol.protocol-covers-allergen.FungalAllergen",
+          "objectTypeApiName": "FungalAllergen",
           "status": "ACTIVE"
         }
       ],
@@ -1563,7 +1834,7 @@
         "aliases": [],
         "apiName": "ResearchProtocol",
         "datasources": [],
-        "description": "A research protocol document defining the scope, safety targets, and methodology for mold-allergy studies.",
+        "description": "Research protocol document governing allergen selection and formulation design parameters.",
         "displayName": "Research Protocol",
         "icon": {
           "color": "#2D72D2",
@@ -1573,6 +1844,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "approvedDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ApprovedDate",
+            "rid": "ri.ResearchProtocol.approvedDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ResearchProtocol.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1633,12 +1928,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isResearchOnly": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsResearchOnly",
-            "rid": "ri.ResearchProtocol.isResearchOnly",
+            "displayName": "IsActive",
+            "rid": "ri.ResearchProtocol.isActive",
             "status": {
               "type": "active"
             },
@@ -1669,6 +1964,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ResearchProtocol.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "protocolTitle": {
             "dataType": {
               "type": "string"
@@ -1681,12 +1988,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "safetyTargetGrade": {
+          "protocolVersion": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SafetyTargetGrade",
-            "rid": "ri.ResearchProtocol.safetyTargetGrade",
+            "displayName": "ProtocolVersion",
+            "rid": "ri.ResearchProtocol.protocolVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ResearchProtocol.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1727,7 +2046,7 @@
     "SafetyObservation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1736,11 +2055,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "observations",
-          "cardinality": "ONE",
-          "displayName": "observations",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SlitFormulation.formulation-tracks-observation.SafetyObservation",
+          "apiName": "observationRecords",
+          "cardinality": "MANY",
+          "displayName": "observationRecords",
+          "linkTypeRid": "ri.SafetyObservation.observation-linked-to-formulation.SlitFormulation",
           "objectTypeApiName": "SlitFormulation",
           "status": "ACTIVE"
         }
@@ -1749,7 +2067,7 @@
         "aliases": [],
         "apiName": "SafetyObservation",
         "datasources": [],
-        "description": "A recorded safety observation during SLIT administration, graded per WAO scale 0–5.",
+        "description": "Recorded safety observation during SLIT administration with WAO grading.",
         "displayName": "Safety Observation",
         "icon": {
           "color": "#2D72D2",
@@ -1759,6 +2077,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SafetyObservation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1831,24 +2161,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "notes": {
+          "observationDate": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Notes",
-            "rid": "ri.SafetyObservation.notes",
+            "displayName": "ObservationDate",
+            "rid": "ri.SafetyObservation.observationDate",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ObservedAt",
-            "rid": "ri.SafetyObservation.observedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SafetyObservation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1861,6 +2191,30 @@
             },
             "displayName": "ReactionDescription",
             "rid": "ri.SafetyObservation.reactionDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SafetyObservation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severityScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "SeverityScore",
+            "rid": "ri.SafetyObservation.severityScore",
             "status": {
               "type": "active"
             },
@@ -1913,7 +2267,7 @@
     "SlitFormulation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1922,25 +2276,26 @@
       },
       "linkTypes": [
         {
-          "apiName": "formulation",
+          "apiName": "formulationRecords",
           "cardinality": "MANY",
-          "displayName": "formulation",
+          "displayName": "formulationRecords",
           "linkTypeRid": "ri.SlitFormulation.formulation-uses-allergen.FungalAllergen",
           "objectTypeApiName": "FungalAllergen",
           "status": "ACTIVE"
         },
         {
-          "apiName": "formulationViaFormulationTracksObservation",
-          "cardinality": "MANY",
-          "displayName": "formulationViaFormulationTracksObservation",
-          "linkTypeRid": "ri.SlitFormulation.formulation-tracks-observation.SafetyObservation",
+          "apiName": "monitoredFormulation",
+          "cardinality": "ONE",
+          "displayName": "monitoredFormulation",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SafetyObservation.observation-linked-to-formulation.SlitFormulation",
           "objectTypeApiName": "SafetyObservation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "formulations",
+          "apiName": "governedFormulation",
           "cardinality": "ONE",
-          "displayName": "formulations",
+          "displayName": "governedFormulation",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.ResearchProtocol.protocol-governs-formulation.SlitFormulation",
           "objectTypeApiName": "ResearchProtocol",
@@ -1951,8 +2306,8 @@
         "aliases": [],
         "apiName": "SlitFormulation",
         "datasources": [],
-        "description": "A sublingual immunotherapy (SLIT) tablet formulation design plan with build-up and maintenance phases.",
-        "displayName": "SLIT Formulation Design",
+        "description": "Sublingual immunotherapy tablet formulation design with build-up and maintenance schedules.",
+        "displayName": "SLIT Formulation",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1973,12 +2328,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SlitFormulation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.SlitFormulation.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "designDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DesignDate",
+            "rid": "ri.SlitFormulation.designDate",
             "status": {
               "type": "active"
             },
@@ -2021,6 +2400,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "formulationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FormulationCode",
+            "rid": "ri.SlitFormulation.formulationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -2033,12 +2424,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isFlagged": {
+          "isDeviationFlagged": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsFlagged",
-            "rid": "ri.SlitFormulation.isFlagged",
+            "displayName": "IsDeviationFlagged",
+            "rid": "ri.SlitFormulation.isDeviationFlagged",
             "status": {
               "type": "active"
             },
@@ -2057,24 +2448,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetGrade": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TargetGrade",
-            "rid": "ri.SlitFormulation.targetGrade",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SlitFormulation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "title": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Title",
-            "rid": "ri.SlitFormulation.title",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SlitFormulation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetDoseMg": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TargetDoseMg",
+            "rid": "ri.SlitFormulation.targetDoseMg",
             "status": {
               "type": "active"
             },
@@ -2111,54 +2514,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "moldAllergyResearchGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "moldAllergyResearchGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.mold-allergy-research-to-repository-anchor.AllergenCatalog",
+          "objectTypeApiName": "AllergenCatalog",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "moldAllergyResearchDomainItems",
+          "cardinality": "MANY",
+          "displayName": "moldAllergyResearchDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.mold-allergy-research-to-canonical-parent.AllergenCatalog",
+          "objectTypeApiName": "AllergenCatalog",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiMoldAllergy",
-    "description": "Ontology for cataloguing fungal allergens, designing sublingual immunotherapy (SLIT) formulations, and recording safety observations in a mold-allergy research notebook.",
+    "description": "Ontology for fungal allergen cataloging, SLIT formulation design, and safety observation tracking in mold allergy research.",
     "displayName": "Mold Allergy Research Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-mold-allergy-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace loadDefaultAllergens {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allergenFamily: {
-      displayName: 'AllergenFamily';
+    allergenicityScore: {
+      displayName: 'AllergenicityScore';
       multiplicity: false;
       nullable: true;
-      type: 'string';
+      type: 'double';
     };
-    commonName: {
-      displayName: 'CommonName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -28,6 +28,12 @@ export namespace loadDefaultAllergens {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crossReactivityGroup: {
+      displayName: 'CrossReactivityGroup';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -47,8 +53,8 @@ export namespace loadDefaultAllergens {
       nullable: false;
       type: 'string';
     };
-    genus: {
-      displayName: 'Genus';
+    genusName: {
+      displayName: 'GenusName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,20 +65,32 @@ export namespace loadDefaultAllergens {
       nullable: false;
       type: 'string';
     };
-    isMolecular: {
-      displayName: 'IsMolecular';
+    molecularComponent: {
+      displayName: 'MolecularComponent';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    molecularWeightDa: {
-      displayName: 'MolecularWeightDa';
+    registrationDate: {
+      displayName: 'RegistrationDate';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'timestamp';
     };
-    scientificName: {
-      displayName: 'ScientificName';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    speciesName: {
+      displayName: 'SpeciesName';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,14 +110,16 @@ export namespace loadDefaultAllergens {
   };
 
   /**
-   * Load the default set of 6 genera / 13 molecular allergens into the catalog.
+   * Bulk-load the standard set of 6 genera and 13 molecular allergen components into the catalog.
    */
   export interface Params {
-    readonly allergenFamily?: ActionParam.PrimitiveType<'string'> | null;
+    readonly allergenicityScore?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly commonName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crossReactivityGroup?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +127,19 @@ export namespace loadDefaultAllergens {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly genus: ActionParam.PrimitiveType<'string'>;
+    readonly genusName: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMolecular?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly molecularComponent: ActionParam.PrimitiveType<'string'>;
 
-    readonly molecularWeightDa?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scientificName: ActionParam.PrimitiveType<'string'>;
+    readonly registrationDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly speciesName: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace loadDefaultAllergens {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Load the default set of 6 genera / 13 molecular allergens into the catalog.
+     * Bulk-load the standard set of 6 genera and 13 molecular allergen components into the catalog.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: loadDefaultAllergens.Params,
@@ -140,30 +164,33 @@ export namespace loadDefaultAllergens {
 }
 
 /**
- * Load the default set of 6 genera / 13 molecular allergens into the catalog.
+ * Bulk-load the standard set of 6 genera and 13 molecular allergen components into the catalog.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [allergenFamily]
- * @param {ActionParam.PrimitiveType<"string">} commonName
+ * @param {ActionParam.PrimitiveType<"double">} [allergenicityScore]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} [crossReactivityGroup]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} genus
+ * @param {ActionParam.PrimitiveType<"string">} genusName
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isMolecular]
- * @param {ActionParam.PrimitiveType<"integer">} [molecularWeightDa]
- * @param {ActionParam.PrimitiveType<"string">} scientificName
+ * @param {ActionParam.PrimitiveType<"string">} molecularComponent
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registrationDate]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} speciesName
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface loadDefaultAllergens extends ActionDefinition<loadDefaultAllergens.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'loadDefaultAllergens';
-    description: 'Load the default set of 6 genera / 13 molecular allergens into the catalog.';
+    description: 'Bulk-load the standard set of 6 genera and 13 molecular allergen components into the catalog.';
     displayName: 'Load Default Allergens';
     modifiedEntities: {
       FungalAllergen: {

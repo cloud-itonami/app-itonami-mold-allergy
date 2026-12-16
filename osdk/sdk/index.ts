@@ -14,6 +14,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   AllergenCatalog,
   FungalAllergen,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   ResearchProtocol,
   SafetyObservation,
   SlitFormulation,

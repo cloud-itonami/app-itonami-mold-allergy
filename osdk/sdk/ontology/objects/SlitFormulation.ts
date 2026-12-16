@@ -20,22 +20,26 @@ import type {
 export namespace SlitFormulation {
   export type PropertyKeys =
     | 'buildUpWeeks'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'designDate'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'formulationCode'
     | 'governanceStatus'
-    | 'isFlagged'
+    | 'isDeviationFlagged'
     | 'maintenanceYears'
-    | 'targetGrade'
-    | 'title'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetDoseMg'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly formulation: FungalAllergen.ObjectSet;
-    readonly formulations: $SingleLinkAccessor<ResearchProtocol>;
-    readonly formulationViaFormulationTracksObservation: SafetyObservation.ObjectSet;
+    readonly formulationRecords: FungalAllergen.ObjectSet;
+    readonly governedFormulation: $SingleLinkAccessor<ResearchProtocol>;
+    readonly monitoredFormulation: $SingleLinkAccessor<SafetyObservation>;
   }
 
   export interface Props {
@@ -48,9 +52,21 @@ export namespace SlitFormulation {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DesignDate'
+     */
+    readonly designDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -72,15 +88,21 @@ export namespace SlitFormulation {
     /**
      *   property status: active
      *
+     *   display name: 'FormulationCode'
+     */
+    readonly formulationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsFlagged'
+     *   display name: 'IsDeviationFlagged'
      */
-    readonly isFlagged: $PropType['boolean'] | undefined;
+    readonly isDeviationFlagged: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -90,15 +112,21 @@ export namespace SlitFormulation {
     /**
      *   property status: active
      *
-     *   display name: 'TargetGrade'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly targetGrade: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Title'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly title: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetDoseMg'
+     */
+    readonly targetDoseMg: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -141,8 +169,8 @@ export interface SlitFormulation extends $ObjectTypeDefinition {
     strictProps: SlitFormulation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SlitFormulation';
-    description: 'A sublingual immunotherapy (SLIT) tablet formulation design plan with build-up and maintenance phases.';
-    displayName: 'SLIT Formulation Design';
+    description: 'Sublingual immunotherapy tablet formulation design with build-up and maintenance schedules.';
+    displayName: 'SLIT Formulation';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,15 +178,15 @@ export interface SlitFormulation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      formulation: $ObjectMetadata.Link<FungalAllergen, true>;
-      formulations: $ObjectMetadata.Link<ResearchProtocol, false>;
-      formulationViaFormulationTracksObservation: $ObjectMetadata.Link<SafetyObservation, true>;
+      formulationRecords: $ObjectMetadata.Link<FungalAllergen, true>;
+      governedFormulation: $ObjectMetadata.Link<ResearchProtocol, false>;
+      monitoredFormulation: $ObjectMetadata.Link<SafetyObservation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -173,9 +201,21 @@ export interface SlitFormulation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DesignDate'
+       */
+      designDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,15 +237,21 @@ export interface SlitFormulation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FormulationCode'
+       */
+      formulationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsFlagged'
+       *   display name: 'IsDeviationFlagged'
        */
-      isFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isDeviationFlagged: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,15 +261,21 @@ export interface SlitFormulation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetGrade'
+       *   display name: 'OntologyVerificationState'
        */
-      targetGrade: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Title'
+       *   display name: 'RepositoryAnchorId'
        */
-      title: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetDoseMg'
+       */
+      targetDoseMg: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

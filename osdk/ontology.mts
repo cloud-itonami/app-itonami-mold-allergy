@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,75 +34,146 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-mold-allergy under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objFungalAllergen = defineObject({
-  apiName: "FungalAllergen",
-  displayName: "Fungal Allergen",
-  pluralDisplayName: "Fungal Allergens",
-  description: "A catalogued fungal allergen species or molecular component used in mold-allergy research.",
+export const objAllergenCatalog = defineObject({
+  apiName: "AllergenCatalog",
+  displayName: "Allergen Catalog",
+  pluralDisplayName: "Allergen Catalogs",
+  description: "Master registry of fungal allergen genera and molecular components used in mold allergy research.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    commonName: str(),
-    scientificName: str(),
-    genus: str(),
-    molecularWeightDa: int(),
-    allergenFamily: str(),
-    isMolecular: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    catalogVersion: str(),
+    totalGenera: int(),
+    totalMolecules: int(),
+    lastUpdated: ts(),
+    isLocked: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objFungalAllergen = defineObject({
+  apiName: "FungalAllergen",
+  displayName: "Fungal Allergen",
+  pluralDisplayName: "Fungal Allergens",
+  description: "Individual fungal allergen record with genus, species, and molecular component details.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    genusName: str(),
+    speciesName: str(),
+    molecularComponent: str(),
+    allergenicityScore: dbl(),
+    crossReactivityGroup: str(),
+    registrationDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,23 +181,27 @@ export const objFungalAllergen = defineObject({
 
 export const objSlitFormulation = defineObject({
   apiName: "SlitFormulation",
-  displayName: "SLIT Formulation Design",
-  pluralDisplayName: "SLIT Formulation Designs",
-  description: "A sublingual immunotherapy (SLIT) tablet formulation design plan with build-up and maintenance phases.",
+  displayName: "SLIT Formulation",
+  pluralDisplayName: "SLIT Formulations",
+  description: "Sublingual immunotherapy tablet formulation design with build-up and maintenance schedules.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    title: str(),
+    formulationCode: str(),
     buildUpWeeks: int(),
     maintenanceYears: int(),
-    targetGrade: int(),
-    isFlagged: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    targetDoseMg: dbl(),
+    designDate: ts(),
+    isDeviationFlagged: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,7 +211,7 @@ export const objSafetyObservation = defineObject({
   apiName: "SafetyObservation",
   displayName: "Safety Observation",
   pluralDisplayName: "Safety Observations",
-  description: "A recorded safety observation during SLIT administration, graded per WAO scale 0–5.",
+  description: "Recorded safety observation during SLIT administration with WAO grading.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -141,37 +219,16 @@ export const objSafetyObservation = defineObject({
     entityId: str(),
     woaGrade: int(),
     isSystemic: bool(),
+    observationDate: ts(),
     reactionDescription: str(),
-    observedAt: ts(),
-    notes: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objAllergenCatalog = defineObject({
-  apiName: "AllergenCatalog",
-  displayName: "Allergen Catalog",
-  pluralDisplayName: "Allergen Catalogs",
-  description: "A curated catalog grouping multiple fungal allergens for a specific research project or region.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    catalogName: str(),
-    region: str(),
-    speciesCount: int(),
-    moleculeCount: int(),
-    isDefault: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    severityScore: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,21 +238,25 @@ export const objResearchProtocol = defineObject({
   apiName: "ResearchProtocol",
   displayName: "Research Protocol",
   pluralDisplayName: "Research Protocols",
-  description: "A research protocol document defining the scope, safety targets, and methodology for mold-allergy studies.",
+  description: "Research protocol document governing allergen selection and formulation design parameters.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     protocolTitle: str(),
-    safetyTargetGrade: int(),
+    protocolVersion: str(),
+    approvedDate: ts(),
     maxBuildUpWeeks: int(),
     maxMaintenanceYears: int(),
-    isResearchOnly: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,18 +267,18 @@ export const linkCatalogContainsAllergen = defineLink({
   one: {
     object: objAllergenCatalog,
     metadata: {
-      apiName: "catalog",
-      displayName: "catalog",
-      pluralDisplayName: "catalog",
+      apiName: "catalogEntries",
+      displayName: "catalogEntries",
+      pluralDisplayName: "catalogEntries",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objFungalAllergen,
     metadata: {
-      apiName: "allergens",
-      displayName: "allergens",
-      pluralDisplayName: "allergens",
+      apiName: "parentCatalog",
+      displayName: "parentCatalog",
+      pluralDisplayName: "parentCatalog",
       visibility: "NORMAL",
     },
   },
@@ -229,41 +290,41 @@ export const linkFormulationUsesAllergen = defineLink({
   one: {
     object: objSlitFormulation,
     metadata: {
-      apiName: "formulation",
-      displayName: "formulation",
-      pluralDisplayName: "formulation",
+      apiName: "formulationRecords",
+      displayName: "formulationRecords",
+      pluralDisplayName: "formulationRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objFungalAllergen,
     metadata: {
-      apiName: "allergensRef2",
-      displayName: "allergensRef2",
-      pluralDisplayName: "allergensRef2",
+      apiName: "sourceAllergen",
+      displayName: "sourceAllergen",
+      pluralDisplayName: "sourceAllergen",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkFormulationTracksObservation = defineLink({
-  apiName: "formulationTracksObservation",
+export const linkObservationLinkedToFormulation = defineLink({
+  apiName: "observationLinkedToFormulation",
   one: {
-    object: objSlitFormulation,
+    object: objSafetyObservation,
     metadata: {
-      apiName: "formulationViaFormulationTracksObservation",
-      displayName: "formulationViaFormulationTracksObservation",
-      pluralDisplayName: "formulationViaFormulationTracksObservation",
+      apiName: "observationRecords",
+      displayName: "observationRecords",
+      pluralDisplayName: "observationRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objSafetyObservation,
+    object: objSlitFormulation,
     metadata: {
-      apiName: "observations",
-      displayName: "observations",
-      pluralDisplayName: "observations",
+      apiName: "monitoredFormulation",
+      displayName: "monitoredFormulation",
+      pluralDisplayName: "monitoredFormulation",
       visibility: "NORMAL",
     },
   },
@@ -275,58 +336,104 @@ export const linkProtocolGovernsFormulation = defineLink({
   one: {
     object: objResearchProtocol,
     metadata: {
-      apiName: "protocol",
-      displayName: "protocol",
-      pluralDisplayName: "protocol",
+      apiName: "protocolRecords",
+      displayName: "protocolRecords",
+      pluralDisplayName: "protocolRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSlitFormulation,
     metadata: {
-      apiName: "formulations",
-      displayName: "formulations",
-      pluralDisplayName: "formulations",
+      apiName: "governedFormulation",
+      displayName: "governedFormulation",
+      pluralDisplayName: "governedFormulation",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCatalogInformsProtocol = defineLink({
-  apiName: "catalogInformsProtocol",
+export const linkProtocolCoversAllergen = defineLink({
+  apiName: "protocolCoversAllergen",
   one: {
-    object: objAllergenCatalog,
+    object: objResearchProtocol,
     metadata: {
-      apiName: "catalogViaCatalogInformsProtocol",
-      displayName: "catalogViaCatalogInformsProtocol",
-      pluralDisplayName: "catalogViaCatalogInformsProtocol",
+      apiName: "protocolRecordsViaProtocolCoversAllergen",
+      displayName: "protocolRecordsViaProtocolCoversAllergen",
+      pluralDisplayName: "protocolRecordsViaProtocolCoversAllergen",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objResearchProtocol,
+    object: objFungalAllergen,
     metadata: {
-      apiName: "protocols",
-      displayName: "protocols",
-      pluralDisplayName: "protocols",
+      apiName: "coveredAllergen",
+      displayName: "coveredAllergen",
+      pluralDisplayName: "coveredAllergen",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "moldAllergyResearchToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "moldAllergyResearchGovernedRecords",
+      displayName: "moldAllergyResearchGovernedRecords",
+      pluralDisplayName: "moldAllergyResearchGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAllergenCatalog,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "moldAllergyResearchToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "moldAllergyResearchDomainItems",
+      displayName: "moldAllergyResearchDomainItems",
+      pluralDisplayName: "moldAllergyResearchDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAllergenCatalog,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterAllergen = defineCreateObjectAction({
   objectType: objFungalAllergen,
   apiName: "register-allergen",
   displayName: "Register Allergen",
-  description: "Register a new fungal allergen (species or molecular component) into the catalog.",
+  description: "Register a new fungal allergen with genus, species, and molecular component details into the catalog.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    commonName: reqStr(),
-    scientificName: reqStr(),
-    genus: reqStr(),
+    genusName: reqStr(),
+    speciesName: reqStr(),
+    molecularComponent: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -339,11 +446,11 @@ export const actionDesignSlitFormulation = defineCreateObjectAction({
   objectType: objSlitFormulation,
   apiName: "design-slit-formulation",
   displayName: "Design SLIT Formulation",
-  description: "Create a new SLIT tablet formulation design using registered allergens, with build-up (1–16 weeks) and maintenance (1–5 years) parameters.",
+  description: "Create a new sublingual immunotherapy formulation using registered allergens with build-up and maintenance parameters.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    title: reqStr(),
+    formulationCode: reqStr(),
     buildUpWeeks: reqInt(),
     maintenanceYears: reqInt(),
     egressPermitted: reqBool(),
@@ -358,32 +465,13 @@ export const actionRecordSafetyObservation = defineCreateObjectAction({
   objectType: objSafetyObservation,
   apiName: "record-safety-observation",
   displayName: "Record Safety Observation",
-  description: "Record a safety observation with WAO grade (0–5). Flags the associated formulation if grade ≥3 or systemic reaction occurs.",
+  description: "Log a safety observation with WAO grade and systemic/local classification during SLIT administration.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     woaGrade: reqInt(),
     isSystemic: reqBool(),
-    reactionDescription: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionLoadDefaultAllergens = defineCreateObjectAction({
-  objectType: objFungalAllergen,
-  apiName: "load-default-allergens",
-  displayName: "Load Default Allergens",
-  description: "Load the default set of 6 genera / 13 molecular allergens into the catalog.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    commonName: reqStr(),
-    scientificName: reqStr(),
-    genus: reqStr(),
+    observationDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -396,13 +484,32 @@ export const actionFlagFormulationDeviation = defineCreateObjectAction({
   objectType: objSlitFormulation,
   apiName: "flag-formulation-deviation",
   displayName: "Flag Formulation Deviation",
-  description: "Mark a formulation design as deviating from safety targets (grade 1–2 local reaction limit).",
+  description: "Mark a formulation as deviated when observations exceed grade 1-2 local reaction thresholds or trigger systemic responses.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    title: reqStr(),
+    formulationCode: reqStr(),
     buildUpWeeks: reqInt(),
     maintenanceYears: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionLoadDefaultAllergens = defineCreateObjectAction({
+  objectType: objFungalAllergen,
+  apiName: "load-default-allergens",
+  displayName: "Load Default Allergens",
+  description: "Bulk-load the standard set of 6 genera and 13 molecular allergen components into the catalog.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    genusName: reqStr(),
+    speciesName: reqStr(),
+    molecularComponent: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -415,13 +522,13 @@ export const actionCreateResearchProtocol = defineCreateObjectAction({
   objectType: objResearchProtocol,
   apiName: "create-research-protocol",
   displayName: "Create Research Protocol",
-  description: "Define a new research protocol with safety targets and methodology constraints.",
+  description: "Establish a new research protocol with defined build-up and maintenance constraints for formulation governance.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     protocolTitle: reqStr(),
-    safetyTargetGrade: reqInt(),
-    maxBuildUpWeeks: reqInt(),
+    protocolVersion: reqStr(),
+    approvedDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

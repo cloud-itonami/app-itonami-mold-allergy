@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FungalAllergen } from './FungalAllergen.js';
-import type { ResearchProtocol } from './ResearchProtocol.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +19,41 @@ import type {
 
 export namespace AllergenCatalog {
   export type PropertyKeys =
-    | 'catalogName'
+    | 'canonicalTargetId'
+    | 'catalogVersion'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDefault'
-    | 'moleculeCount'
-    | 'region'
-    | 'speciesCount'
+    | 'isLocked'
+    | 'lastUpdated'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'totalGenera'
+    | 'totalMolecules'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly catalog: FungalAllergen.ObjectSet;
-    readonly catalogViaCatalogInformsProtocol: ResearchProtocol.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly catalogEntries: FungalAllergen.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalogName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalogName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatalogVersion'
+     */
+    readonly catalogVersion: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,27 +87,39 @@ export namespace AllergenCatalog {
     /**
      *   property status: active
      *
-     *   display name: 'IsDefault'
+     *   display name: 'IsLocked'
      */
-    readonly isDefault: $PropType['boolean'] | undefined;
+    readonly isLocked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MoleculeCount'
+     *   display name: 'LastUpdated'
      */
-    readonly moleculeCount: $PropType['integer'] | undefined;
+    readonly lastUpdated: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Region'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly region: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpeciesCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly speciesCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalGenera'
+     */
+    readonly totalGenera: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalMolecules'
+     */
+    readonly totalMolecules: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +162,7 @@ export interface AllergenCatalog extends $ObjectTypeDefinition {
     strictProps: AllergenCatalog.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AllergenCatalog';
-    description: 'A curated catalog grouping multiple fungal allergens for a specific research project or region.';
+    description: 'Master registry of fungal allergen genera and molecular components used in mold allergy research.';
     displayName: 'Allergen Catalog';
     icon: {
       type: 'blueprint';
@@ -148,14 +171,15 @@ export interface AllergenCatalog extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      catalog: $ObjectMetadata.Link<FungalAllergen, true>;
-      catalogViaCatalogInformsProtocol: $ObjectMetadata.Link<ResearchProtocol, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      catalogEntries: $ObjectMetadata.Link<FungalAllergen, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +188,15 @@ export interface AllergenCatalog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CatalogName'
+       *   display name: 'CanonicalTargetId'
        */
-      catalogName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatalogVersion'
+       */
+      catalogVersion: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,27 +230,39 @@ export interface AllergenCatalog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDefault'
+       *   display name: 'IsLocked'
        */
-      isDefault: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isLocked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MoleculeCount'
+       *   display name: 'LastUpdated'
        */
-      moleculeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Region'
+       *   display name: 'OntologyVerificationState'
        */
-      region: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpeciesCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      speciesCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalGenera'
+       */
+      totalGenera: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalMolecules'
+       */
+      totalMolecules: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

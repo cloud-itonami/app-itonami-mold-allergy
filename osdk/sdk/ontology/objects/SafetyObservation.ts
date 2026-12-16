@@ -17,24 +17,33 @@ import type {
 
 export namespace SafetyObservation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isSystemic'
-    | 'notes'
-    | 'observedAt'
+    | 'observationDate'
+    | 'ontologyVerificationState'
     | 'reactionDescription'
+    | 'repositoryAnchorId'
+    | 'severityScore'
     | 'updatedAt'
     | 'validationDigest'
     | 'woaGrade';
 
   export interface Links {
-    readonly observations: $SingleLinkAccessor<SlitFormulation>;
+    readonly observationRecords: SlitFormulation.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +83,33 @@ export namespace SafetyObservation {
     /**
      *   property status: active
      *
-     *   display name: 'Notes'
+     *   display name: 'ObservationDate'
      */
-    readonly notes: $PropType['string'] | undefined;
+    readonly observationDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly observedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ReactionDescription'
      */
     readonly reactionDescription: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SeverityScore'
+     */
+    readonly severityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface SafetyObservation extends $ObjectTypeDefinition {
     strictProps: SafetyObservation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SafetyObservation';
-    description: 'A recorded safety observation during SLIT administration, graded per WAO scale 0–5.';
+    description: 'Recorded safety observation during SLIT administration with WAO grading.';
     displayName: 'Safety Observation';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface SafetyObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      observations: $ObjectMetadata.Link<SlitFormulation, false>;
+      observationRecords: $ObjectMetadata.Link<SlitFormulation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +224,33 @@ export interface SafetyObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Notes'
+       *   display name: 'ObservationDate'
        */
-      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      observationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      observedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ReactionDescription'
        */
       reactionDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SeverityScore'
+       */
+      severityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

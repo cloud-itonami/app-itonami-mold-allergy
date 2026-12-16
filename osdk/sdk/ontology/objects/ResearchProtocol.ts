@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { SlitFormulation } from './SlitFormulation.js';
-import type { AllergenCatalog } from './AllergenCatalog.js';
+import type { FungalAllergen } from './FungalAllergen.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +18,41 @@ import type {
 
 export namespace ResearchProtocol {
   export type PropertyKeys =
+    | 'approvedDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResearchOnly'
+    | 'isActive'
     | 'maxBuildUpWeeks'
     | 'maxMaintenanceYears'
+    | 'ontologyVerificationState'
     | 'protocolTitle'
-    | 'safetyTargetGrade'
+    | 'protocolVersion'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly protocol: SlitFormulation.ObjectSet;
-    readonly protocols: $SingleLinkAccessor<AllergenCatalog>;
+    readonly protocolRecords: SlitFormulation.ObjectSet;
+    readonly protocolRecordsViaProtocolCoversAllergen: FungalAllergen.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ApprovedDate'
+     */
+    readonly approvedDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +86,9 @@ export namespace ResearchProtocol {
     /**
      *   property status: active
      *
-     *   display name: 'IsResearchOnly'
+     *   display name: 'IsActive'
      */
-    readonly isResearchOnly: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +104,27 @@ export namespace ResearchProtocol {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProtocolTitle'
      */
     readonly protocolTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SafetyTargetGrade'
+     *   display name: 'ProtocolVersion'
      */
-    readonly safetyTargetGrade: $PropType['integer'] | undefined;
+    readonly protocolVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface ResearchProtocol extends $ObjectTypeDefinition {
     strictProps: ResearchProtocol.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ResearchProtocol';
-    description: 'A research protocol document defining the scope, safety targets, and methodology for mold-allergy studies.';
+    description: 'Research protocol document governing allergen selection and formulation design parameters.';
     displayName: 'Research Protocol';
     icon: {
       type: 'blueprint';
@@ -148,19 +176,31 @@ export interface ResearchProtocol extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      protocol: $ObjectMetadata.Link<SlitFormulation, true>;
-      protocols: $ObjectMetadata.Link<AllergenCatalog, false>;
+      protocolRecords: $ObjectMetadata.Link<SlitFormulation, true>;
+      protocolRecordsViaProtocolCoversAllergen: $ObjectMetadata.Link<FungalAllergen, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ApprovedDate'
+       */
+      approvedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +234,9 @@ export interface ResearchProtocol extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResearchOnly'
+       *   display name: 'IsActive'
        */
-      isResearchOnly: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +252,27 @@ export interface ResearchProtocol extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProtocolTitle'
        */
       protocolTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SafetyTargetGrade'
+       *   display name: 'ProtocolVersion'
        */
-      safetyTargetGrade: $PropertyDef<'integer', 'nullable', 'single'>;
+      protocolVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

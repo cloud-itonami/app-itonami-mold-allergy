@@ -6,49 +6,56 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-mold-allergy")
   (:iri-base "https://itonami.cloud/ns/mold-allergy-research#")
-
-  (class :mold-allergy-research/FungalAllergen
-    (:extends [:kotoba/Resource])
-    (:implements [:mold-allergy-research/DomainGovernedArtifact])
-    (:primary-key :mold-allergy-research/entityId)
-    (:required [:mold-allergy-research/entityId :mold-allergy-research/commonName :mold-allergy-research/scientificName :mold-allergy-research/genus :mold-allergy-research/molecularWeightDa :mold-allergy-research/allergenFamily :mold-allergy-research/isMolecular])
-    (:invariant "An allergen may only be registered if it has a valid scientific name and belongs to a known fungal genus.")
-    (:meaning "governance"))
-
-  (class :mold-allergy-research/SlitFormulation
-    (:extends [:kotoba/Resource])
-    (:implements [:mold-allergy-research/DomainGovernedArtifact])
-    (:primary-key :mold-allergy-research/entityId)
-    (:required [:mold-allergy-research/entityId :mold-allergy-research/title :mold-allergy-research/buildUpWeeks :mold-allergy-research/maintenanceYears :mold-allergy-research/targetGrade :mold-allergy-research/isFlagged])
-    (:invariant "Build-up duration must be between 1 and 16 weeks; maintenance duration must be between 1 and 5 years.")
-    (:meaning "constraint"))
-
-  (class :mold-allergy-research/SafetyObservation
-    (:extends [:kotoba/Resource])
-    (:implements [:mold-allergy-research/DomainGovernedArtifact])
-    (:primary-key :mold-allergy-research/entityId)
-    (:required [:mold-allergy-research/entityId :mold-allergy-research/woaGrade :mold-allergy-research/isSystemic :mold-allergy-research/reactionDescription :mold-allergy-research/observedAt :mold-allergy-research/notes])
-    (:invariant "WAO grade must be an integer in the range 0–5; any observation with grade ≥3 or isSystemic=true triggers a formulation deviation flag.")
-    (:meaning "validation"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :mold-allergy-research/AllergenCatalog
     (:extends [:kotoba/Resource])
-    (:implements [:mold-allergy-research/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :mold-allergy-research/entityId)
-    (:required [:mold-allergy-research/entityId :mold-allergy-research/catalogName :mold-allergy-research/region :mold-allergy-research/speciesCount :mold-allergy-research/moleculeCount :mold-allergy-research/isDefault])
-    (:invariant "All records are for research documentation only; no medical advice or dosage recommendations are permitted in any record.")
+    (:required [:mold-allergy-research/entityId :mold-allergy-research/catalogVersion :mold-allergy-research/totalGenera :mold-allergy-research/totalMolecules :mold-allergy-research/lastUpdated :mold-allergy-research/isLocked])
+    (:invariant "A catalog entry must contain at least one FungalAllergen; an empty catalog is invalid.")
     (:meaning "governance"))
+
+  (class :mold-allergy-research/FungalAllergen
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mold-allergy-research/entityId)
+    (:required [:mold-allergy-research/entityId :mold-allergy-research/genusName :mold-allergy-research/speciesName :mold-allergy-research/molecularComponent :mold-allergy-research/allergenicityScore :mold-allergy-research/crossReactivityGroup :mold-allergy-research/registrationDate])
+    (:invariant "Build-up weeks must be between 1 and 16; maintenance years must be between 1 and 5.")
+    (:meaning "constraint"))
+
+  (class :mold-allergy-research/SlitFormulation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mold-allergy-research/entityId)
+    (:required [:mold-allergy-research/entityId :mold-allergy-research/formulationCode :mold-allergy-research/buildUpWeeks :mold-allergy-research/maintenanceYears :mold-allergy-research/targetDoseMg :mold-allergy-research/designDate :mold-allergy-research/isDeviationFlagged])
+    (:invariant "Any observation with WAO grade >= 3 or isSystemic = true must flag the linked formulation as deviated.")
+    (:meaning "trigger"))
+
+  (class :mold-allergy-research/SafetyObservation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :mold-allergy-research/entityId)
+    (:required [:mold-allergy-research/entityId :mold-allergy-research/woaGrade :mold-allergy-research/isSystemic :mold-allergy-research/observationDate :mold-allergy-research/reactionDescription :mold-allergy-research/severityScore])
+    (:invariant "A SlitFormulation must be governed by exactly one active ResearchProtocol at design time.")
+    (:meaning "binding"))
 
   (class :mold-allergy-research/ResearchProtocol
     (:extends [:kotoba/Resource])
-    (:implements [:mold-allergy-research/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :mold-allergy-research/entityId)
-    (:required [:mold-allergy-research/entityId :mold-allergy-research/protocolTitle :mold-allergy-research/safetyTargetGrade :mold-allergy-research/maxBuildUpWeeks :mold-allergy-research/maxMaintenanceYears :mold-allergy-research/isResearchOnly])
-    (:invariant "All data is stored locally on-device (localStorage key itonami.mold-allergy.v1); no external network operations are declared or permitted.")
-    (:meaning "governance"))
+    (:required [:mold-allergy-research/entityId :mold-allergy-research/protocolTitle :mold-allergy-research/protocolVersion :mold-allergy-research/approvedDate :mold-allergy-research/maxBuildUpWeeks :mold-allergy-research/maxMaintenanceYears :mold-allergy-research/isActive])
+    (:invariant "No two FungalAllergen records may share the same genusName, speciesName, and molecularComponent combination.")
+    (:meaning "uniqueness"))
 
   (relation :mold-allergy-research/catalogContainsAllergen
     (:from :mold-allergy-research/AllergenCatalog)
@@ -60,9 +67,9 @@
     (:to :mold-allergy-research/FungalAllergen)
     (:foreign-key :mold-allergy-research/entityId))
 
-  (relation :mold-allergy-research/formulationTracksObservation
-    (:from :mold-allergy-research/SlitFormulation)
-    (:to :mold-allergy-research/SafetyObservation)
+  (relation :mold-allergy-research/observationLinkedToFormulation
+    (:from :mold-allergy-research/SafetyObservation)
+    (:to :mold-allergy-research/SlitFormulation)
     (:foreign-key :mold-allergy-research/entityId))
 
   (relation :mold-allergy-research/protocolGovernsFormulation
@@ -70,45 +77,57 @@
     (:to :mold-allergy-research/SlitFormulation)
     (:foreign-key :mold-allergy-research/entityId))
 
-  (relation :mold-allergy-research/catalogInformsProtocol
-    (:from :mold-allergy-research/AllergenCatalog)
-    (:to :mold-allergy-research/ResearchProtocol)
+  (relation :mold-allergy-research/protocolCoversAllergen
+    (:from :mold-allergy-research/ResearchProtocol)
+    (:to :mold-allergy-research/FungalAllergen)
     (:foreign-key :mold-allergy-research/entityId))
+
+  (cross-relation :mold-allergy-research/moldAllergyResearchToRepositoryAnchor
+    (:from :mold-allergy-research/AllergenCatalog)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :mold-allergy-research/repositoryAnchorId))
+
+  (cross-relation :mold-allergy-research/moldAllergyResearchToCanonicalParent
+    (:from :mold-allergy-research/AllergenCatalog)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :mold-allergy-research/canonicalTargetId))
 
   (action :mold-allergy-research/register-allergen
     (:target :mold-allergy-research/FungalAllergen)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new fungal allergen (species or molecular component) into the catalog."))
+    (:meaning "Register a new fungal allergen with genus, species, and molecular component details into the catalog."))
 
   (action :mold-allergy-research/design-slit-formulation
     (:target :mold-allergy-research/SlitFormulation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Create a new SLIT tablet formulation design using registered allergens, with build-up (1–16 weeks) and maintenance (1–5 years) parameters."))
+    (:meaning "Create a new sublingual immunotherapy formulation using registered allergens with build-up and maintenance parameters."))
 
   (action :mold-allergy-research/record-safety-observation
     (:target :mold-allergy-research/SafetyObservation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a safety observation with WAO grade (0–5). Flags the associated formulation if grade ≥3 or systemic reaction occurs."))
-
-  (action :mold-allergy-research/load-default-allergens
-    (:target :mold-allergy-research/FungalAllergen)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Load the default set of 6 genera / 13 molecular allergens into the catalog."))
+    (:meaning "Log a safety observation with WAO grade and systemic/local classification during SLIT administration."))
 
   (action :mold-allergy-research/flag-formulation-deviation
     (:target :mold-allergy-research/SlitFormulation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a formulation design as deviating from safety targets (grade 1–2 local reaction limit)."))
+    (:meaning "Mark a formulation as deviated when observations exceed grade 1-2 local reaction thresholds or trigger systemic responses."))
+
+  (action :mold-allergy-research/load-default-allergens
+    (:target :mold-allergy-research/FungalAllergen)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Bulk-load the standard set of 6 genera and 13 molecular allergen components into the catalog."))
 
   (action :mold-allergy-research/create-research-protocol
     (:target :mold-allergy-research/ResearchProtocol)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Define a new research protocol with safety targets and methodology constraints."))
+    (:meaning "Establish a new research protocol with defined build-up and maintenance constraints for formulation governance."))
 
 )

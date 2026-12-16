@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { AllergenCatalog } from './AllergenCatalog.js';
 import type { SlitFormulation } from './SlitFormulation.js';
+import type { ResearchProtocol } from './ResearchProtocol.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,44 +19,54 @@ import type {
 
 export namespace FungalAllergen {
   export type PropertyKeys =
-    | 'allergenFamily'
-    | 'commonName'
+    | 'allergenicityScore'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'crossReactivityGroup'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'genus'
+    | 'genusName'
     | 'governanceStatus'
-    | 'isMolecular'
-    | 'molecularWeightDa'
-    | 'scientificName'
+    | 'molecularComponent'
+    | 'ontologyVerificationState'
+    | 'registrationDate'
+    | 'repositoryAnchorId'
+    | 'speciesName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly allergens: $SingleLinkAccessor<AllergenCatalog>;
-    readonly allergensRef2: $SingleLinkAccessor<SlitFormulation>;
+    readonly coveredAllergen: $SingleLinkAccessor<ResearchProtocol>;
+    readonly parentCatalog: $SingleLinkAccessor<AllergenCatalog>;
+    readonly sourceAllergen: $SingleLinkAccessor<SlitFormulation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllergenFamily'
+     *   display name: 'AllergenicityScore'
      */
-    readonly allergenFamily: $PropType['string'] | undefined;
+    readonly allergenicityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CommonName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly commonName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrossReactivityGroup'
+     */
+    readonly crossReactivityGroup: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,9 +88,9 @@ export namespace FungalAllergen {
     /**
      *   property status: active
      *
-     *   display name: 'Genus'
+     *   display name: 'GenusName'
      */
-    readonly genus: $PropType['string'] | undefined;
+    readonly genusName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,21 +100,33 @@ export namespace FungalAllergen {
     /**
      *   property status: active
      *
-     *   display name: 'IsMolecular'
+     *   display name: 'MolecularComponent'
      */
-    readonly isMolecular: $PropType['boolean'] | undefined;
+    readonly molecularComponent: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MolecularWeightDa'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly molecularWeightDa: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScientificName'
+     *   display name: 'RegistrationDate'
      */
-    readonly scientificName: $PropType['string'] | undefined;
+    readonly registrationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SpeciesName'
+     */
+    readonly speciesName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +169,7 @@ export interface FungalAllergen extends $ObjectTypeDefinition {
     strictProps: FungalAllergen.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FungalAllergen';
-    description: 'A catalogued fungal allergen species or molecular component used in mold-allergy research.';
+    description: 'Individual fungal allergen record with genus, species, and molecular component details.';
     displayName: 'Fungal Allergen';
     icon: {
       type: 'blueprint';
@@ -155,14 +178,15 @@ export interface FungalAllergen extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      allergens: $ObjectMetadata.Link<AllergenCatalog, false>;
-      allergensRef2: $ObjectMetadata.Link<SlitFormulation, false>;
+      coveredAllergen: $ObjectMetadata.Link<ResearchProtocol, false>;
+      parentCatalog: $ObjectMetadata.Link<AllergenCatalog, false>;
+      sourceAllergen: $ObjectMetadata.Link<SlitFormulation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,21 +195,27 @@ export interface FungalAllergen extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AllergenFamily'
+       *   display name: 'AllergenicityScore'
        */
-      allergenFamily: $PropertyDef<'string', 'nullable', 'single'>;
+      allergenicityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CommonName'
+       *   display name: 'CanonicalTargetId'
        */
-      commonName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrossReactivityGroup'
+       */
+      crossReactivityGroup: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,9 +237,9 @@ export interface FungalAllergen extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Genus'
+       *   display name: 'GenusName'
        */
-      genus: $PropertyDef<'string', 'nullable', 'single'>;
+      genusName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -219,21 +249,33 @@ export interface FungalAllergen extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMolecular'
+       *   display name: 'MolecularComponent'
        */
-      isMolecular: $PropertyDef<'boolean', 'nullable', 'single'>;
+      molecularComponent: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MolecularWeightDa'
+       *   display name: 'OntologyVerificationState'
        */
-      molecularWeightDa: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScientificName'
+       *   display name: 'RegistrationDate'
        */
-      scientificName: $PropertyDef<'string', 'nullable', 'single'>;
+      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SpeciesName'
+       */
+      speciesName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
